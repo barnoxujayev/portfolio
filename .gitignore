@@ -1,0 +1,8 @@
+# Git bu fayllarni kuzatmaydi va GitHub'ga yuklamaydi
+
+# Windows o'zi yaratadigan keraksiz fayllar
+Thumbs.db
+desktop.ini
+
+# VS Code'ning shaxsiy sozlamalari
+.vscode/
