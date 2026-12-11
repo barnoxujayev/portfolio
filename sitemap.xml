@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sahifalar ro'yxati: Google barcha sahifalarni topishi uchun.
+     Yangi loyiha sahifasi qo'shsangiz, shu yerga yana bitta <url> blokini yozing. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://barnoxujayev.github.io/portfolio/</loc>
+  </url>
+  <url>
+    <loc>https://barnoxujayev.github.io/portfolio/projects/kafe.html</loc>
+  </url>
+</urlset>

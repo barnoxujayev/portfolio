@@ -1,7 +1,9 @@
 # Qidiruv tizimlari (Google, Yandex) uchun ko'rsatma:
-# barcha sahifalarni ko'rish va qidiruvga qo'shish mumkin
+# barcha sahifalarni ko'rish va qidiruvga qo'shish mumkin.
+# Eslatma: qidiruv tizimlari robots.txt ni faqat domen ildizidan o'qiydi
+# (barnoxujayev.github.io/robots.txt). Sayt /portfolio/ ichida bo'lgani uchun
+# sitemap'ni Google Search Console orqali yuboring.
 User-agent: *
 Allow: /
 
-# Sayt internetga chiqqach, quyidagi qatorni haqiqiy manzil bilan yoqing:
-# Sitemap: https://SIZNING-MANZIL/sitemap.xml
+Sitemap: https://barnoxujayev.github.io/portfolio/sitemap.xml
