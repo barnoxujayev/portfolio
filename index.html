@@ -6,7 +6,7 @@
 
   <!-- ===== SEO: Google qidiruvi uchun ===== -->
   <title>Barnoxujayev Nasibali, frilans frontend veb-dasturchi</title>
-  <meta name="description" content="Barnoxujayev Nasibali, Qarshidagi frilans frontend veb-dasturchi. Kichik biznes va o'quv markazlari uchun telefonga moslashgan, tez yuklanadigan landing page va saytlar.">
+  <meta name="description" content="Qarshidagi frilans frontend veb-dasturchi Barnoxujayev Nasibali. Kichik biznes va o'quv markazlari uchun telefonga moslashgan, tez yuklanadigan saytlar.">
   <meta name="author" content="Barnoxujayev Nasibali">
   <meta name="theme-color" content="#1f4fff">
   <!-- Sayt internetga chiqqach, quyidagi qatorni haqiqiy manzil bilan yoqing:
@@ -25,6 +25,7 @@
 
   <!-- Brauzer tabidagi kichik belgi (favicon) -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
   <!-- Google uchun "bu sahifa kim haqida" degan tuzilgan ma'lumot -->
   <script type="application/ld+json">
@@ -43,7 +44,9 @@
   <!-- Shrift -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap">
+  <!-- Shrift sahifa chizilishini to'xtatmasin: avval "preload" bilan yuklanadi, tayyor bo'lgach ulanadi -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap"></noscript>
 
   <link rel="stylesheet" href="css/style.css">
 
@@ -166,17 +169,17 @@
         <p class="lead reveal" style="--d:.1s">Har bir ishni kelishilgan muddatda topshiraman va jarayon davomida siz bilan doimiy aloqada bo'laman.</p>
         <div class="cards">
           <div class="card tilt reveal" style="--d:.1s">
-            <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></div>
+            <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></div>
             <h3>Landing page</h3>
             <p>Biznesingiz, kursingiz yoki tadbiringiz uchun bir sahifali sayt: xizmatlar, narxlar va aloqa bir joyda.</p>
           </div>
           <div class="card tilt reveal" style="--d:.2s">
-            <div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+            <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
             <h3>Moslashuvchan dizayn</h3>
             <p>Saytingiz telefonda, planshetda va kompyuterda birdek chiroyli ko'rinadi.</p>
           </div>
           <div class="card tilt reveal" style="--d:.3s">
-            <div class="ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"/></svg></div>
+            <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"/></svg></div>
             <h3>Yangilash va tuzatish</h3>
             <p>Mavjud saytingizning ko'rinishini yangilayman, buzilgan joylarini tuzataman.</p>
           </div>

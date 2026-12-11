@@ -1,0 +1,7 @@
+# Qidiruv tizimlari (Google, Yandex) uchun ko'rsatma:
+# barcha sahifalarni ko'rish va qidiruvga qo'shish mumkin
+User-agent: *
+Allow: /
+
+# Sayt internetga chiqqach, quyidagi qatorni haqiqiy manzil bilan yoqing:
+# Sitemap: https://SIZNING-MANZIL/sitemap.xml

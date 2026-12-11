@@ -25,9 +25,12 @@
 
   <!-- Bu sahifa "projects" papkasi ichida, shuning uchun umumiy fayllarga "../" bilan bir papka yuqoriga chiqamiz -->
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap">
+  <!-- Shrift sahifa chizilishini to'xtatmasin: avval "preload" bilan yuklanadi, tayyor bo'lgach ulanadi -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap"></noscript>
   <link rel="stylesheet" href="../css/style.css">
 
   <script>
