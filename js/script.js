@@ -32,7 +32,7 @@ const skills = [
 
 const projects = [
   { t: 'Shaxsiy portfolio', d: "Siz hozir ko'rib turgan sayt. HTML va CSS'da, telefonga moslashgan.", c: '#1f4fff', s: 'Tayyor', done: true },
-  { t: 'Kafe uchun sayt', d: 'Menyu, ish vaqti, manzil va buyurtma uchun tugma.', c: '#e8743b', s: 'Tayyorlanmoqda' },
+  { t: 'Kafe uchun sayt', d: 'Menyu, ish vaqti, manzil va buyurtma uchun tugma.', c: '#e8743b', s: 'Tayyorlanmoqda', u: 'projects/kafe.html' },
   { t: "O'quv markazi landing page", d: "Kurslar ro'yxati, o'qituvchilar va ro'yxatdan o'tish formasi.", c: '#1aa37a', s: 'Tayyorlanmoqda' }
 ];
 
@@ -48,18 +48,25 @@ const words = ['Landing page', 'Moslashuvchan dizayn', 'Yangilash va tuzatish', 
 
 // =========================================================
 // 2. MA'LUMOTLARDAN HTML YASASH
+// Bu fayl bosh sahifada ham, loyiha sahifalarida ham ulanadi.
+// Loyiha sahifasida "skills" kabi bloklar yo'q, shuning uchun har biridan oldin
+// "if (blok)" bilan tekshiramiz: blok bo'lmasa (null), o'sha qism o'tkazib yuboriladi.
 // =========================================================
+const skillsBox = document.getElementById('skills');
+const projBox = document.getElementById('proj');
+const box = document.getElementById('cl');
+const track = document.getElementById('track');
 
 // Ko'nikmalar. Kenglik hozircha 0, uni "data-v" ichida saqlab qo'yamiz
-document.getElementById('skills').innerHTML = skills.map((s, i) => `
+if (skillsBox) skillsBox.innerHTML = skills.map((s, i) => `
   <div class="sk reveal" style="--d:${i * 0.08}s">
     <b>${s.n}</b>
     <div class="bar"><i class="${s.l ? 'learn' : ''}" data-v="${s.v}"></i></div>
     <small>${s.t}</small>
   </div>`).join('');
 
-// Loyihalar
-document.getElementById('proj').innerHTML = projects.map((p, i) => `
+// Loyihalar. "u" (havola) bor loyihada "Batafsil" tugmasi chiqadi
+if (projBox) projBox.innerHTML = projects.map((p, i) => `
   <article class="pc tilt reveal" style="--d:${i * 0.12}s">
     <div class="shot" style="background:${p.c}">
       <div class="top"><i></i><i></i><i></i></div>
@@ -73,13 +80,15 @@ document.getElementById('proj').innerHTML = projects.map((p, i) => `
     <div class="info">
       <h3>${p.t}</h3>
       <p>${p.d}</p>
-      <span class="st ${p.done ? 'done' : ''}">${p.s}</span>
+      <div class="pc-foot">
+        <span class="st ${p.done ? 'done' : ''}">${p.s}</span>
+        ${p.u ? `<a class="more" href="${p.u}">Batafsil<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` : ''}
+      </div>
     </div>
   </article>`).join('');
 
 // Aloqa kartochkalari
-const box = document.getElementById('cl');
-box.innerHTML = contacts.map((c, i) => `
+if (box) box.innerHTML = contacts.map((c, i) => `
   <div class="ci">
     <small>${c.k}</small>
     <a href="${c.h}" ${c.h.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>${c.v}</a>
@@ -90,7 +99,7 @@ box.innerHTML = contacts.map((c, i) => `
 // shunda lenta yarmigacha surilganda "uzilish" ko'rinmaydi
 const bolt = '<svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>';
 const line = words.map(w => `<span>${w}${bolt}</span>`).join('');
-document.getElementById('track').innerHTML = line + line;
+if (track) track.innerHTML = line + line;
 
 
 // =========================================================
@@ -222,23 +231,25 @@ if (canHover && !reduceMotion) {
   // 7c. Elektr sxemasi sichqonchaga qarab 3D buriladi
   const hero = document.getElementById('bosh');
   const sch = document.getElementById('sch');
-  hero.addEventListener('pointermove', e => {
-    const x = e.clientX / innerWidth - 0.5;         // -0.5 ... 0.5
-    const y = e.clientY / innerHeight - 0.5;
-    sch.style.setProperty('--ry', x * 10 + 'deg');
-    sch.style.setProperty('--rx', -y * 8 + 'deg');
-  });
-  hero.addEventListener('pointerleave', () => {
-    sch.style.setProperty('--ry', '0deg');
-    sch.style.setProperty('--rx', '0deg');
-  });
+  if (sch) {                                         // sxema faqat bosh sahifada bor
+    hero.addEventListener('pointermove', e => {
+      const x = e.clientX / innerWidth - 0.5;       // -0.5 ... 0.5
+      const y = e.clientY / innerHeight - 0.5;
+      sch.style.setProperty('--ry', x * 10 + 'deg');
+      sch.style.setProperty('--rx', -y * 8 + 'deg');
+    });
+    hero.addEventListener('pointerleave', () => {
+      sch.style.setProperty('--ry', '0deg');
+      sch.style.setProperty('--rx', '0deg');
+    });
+  }
 }
 
 
 // =========================================================
 // 8. "NUSXA OLISH" TUGMASI
 // =========================================================
-box.addEventListener('click', async e => {
+if (box) box.addEventListener('click', async e => {
   const b = e.target.closest('button');
   if (!b) return;
   try {
@@ -260,7 +271,7 @@ const form = document.getElementById('form');
 const phone = document.getElementById('f-phone');
 
 // Telefon yozilayotganda o'zi chiroyli formatlanadi: +998 90 123 45 67
-phone.addEventListener('input', () => {
+if (phone) phone.addEventListener('input', () => {
   let d = phone.value.replace(/\D/g, '');          // faqat raqamlarni qoldiramiz
   if (d.startsWith('998')) d = d.slice(3);         // davlat kodini olib tashlaymiz
   d = d.slice(0, 9);                               // O'zbekistonda kod 998 dan keyin 9 ta raqam
@@ -287,11 +298,11 @@ function check(field) {
 }
 
 // Bir marta xato chiqqach, foydalanuvchi yozishi bilan qayta tekshirib boramiz
-form.addEventListener('input', e => {
+if (form) form.addEventListener('input', e => {
   if (e.target.closest('.field.bad')) check(e.target);
 });
 
-form.addEventListener('submit', async e => {
+if (form) form.addEventListener('submit', async e => {
   e.preventDefault();                               // sahifa qayta yuklanmasin
 
   const fields = [form.elements.name, form.elements.phone, form.elements.msg];
