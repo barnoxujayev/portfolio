@@ -32,7 +32,7 @@ const skills = [
 
 const projects = [
   { t: 'Shaxsiy portfolio', d: "Siz hozir ko'rib turgan sayt. HTML va CSS'da, telefonga moslashgan.", c: '#1f4fff', s: 'Tayyor', done: true },
-  { t: 'Kafe uchun sayt', d: 'Menyu, ish vaqti, manzil va buyurtma uchun tugma.', c: '#e8743b', s: 'Tayyorlanmoqda', u: 'projects/kafe.html' },
+  { t: 'Kafe uchun sayt', d: 'Aroma kafesi uchun prototip: menyu, joy band qilish, ish vaqti va manzil.', c: '#e8743b', s: 'Prototip', done: true, u: 'projects/kafe.html' },
   { t: "O'quv markazi landing page", d: "Kurslar ro'yxati, o'qituvchilar va ro'yxatdan o'tish formasi.", c: '#1aa37a', s: 'Tayyorlanmoqda' }
 ];
 

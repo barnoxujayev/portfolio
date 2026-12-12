@@ -4,13 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!-- ==========================================================
-       LOYIHA SAHIFASI SHABLONI
-       Yangi loyiha qo'shish uchun: shu faylni nusxalab, nomini o'zgartiring
-       (masalan, oquv-markazi.html) va SARIQ ramkali "fill" matnlarni
-       haqiqiy ma'lumot bilan almashtiring. To'ldirgach, class="fill" ni o'chiring.
-       ========================================================== -->
-
   <title>Kafe uchun sayt, Barnoxujayev Nasibali loyihasi</title>
   <meta name="description" content="Kafe uchun sayt: menyu, ish vaqti, manzil va buyurtma uchun tugma. Frontend veb-dasturchi Barnoxujayev Nasibali loyihasi.">
   <meta name="theme-color" content="#1f4fff">
@@ -21,8 +14,7 @@
   <meta property="og:locale" content="uz_UZ">
   <meta property="og:title" content="Kafe uchun sayt, Barnoxujayev Nasibali loyihasi">
   <meta property="og:description" content="Menyu, ish vaqti, manzil va buyurtma uchun tugma.">
-  <!-- Loyiha rasmi tayyor bo'lgach: https://barnoxujayev.github.io/portfolio/images/kafe-1.jpg -->
-  <meta property="og:image" content="https://barnoxujayev.github.io/portfolio/og-image.png">
+  <meta property="og:image" content="https://barnoxujayev.github.io/portfolio/images/kafe-1.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Bu sahifa "projects" papkasi ichida, shuning uchun umumiy fayllarga "../" bilan bir papka yuqoriga chiqamiz -->
@@ -83,32 +75,23 @@
         Barcha loyihalar
       </a>
 
-      <!-- Holat: tayyor bo'lgach "st done" va "Tayyor" deb yozing -->
-      <span class="st in" style="--d:.05s">Tayyorlanmoqda</span>
+      <span class="st done in" style="--d:.05s">Prototip</span>
       <h1 class="in" style="--d:.12s">Kafe uchun sayt</h1>
-      <p class="p-lead in" style="--d:.22s">Menyu, ish vaqti, manzil va buyurtma uchun tugma.</p>
+      <p class="p-lead in" style="--d:.22s">Aroma kafesi uchun prototip sayt: menyu, joy band qilish, ish vaqti va manzil. Haqiqiy buyurtmachisiz, amaliyot sifatida qilingan.</p>
 
       <div class="acts in" style="--d:.32s">
-        <!-- Sayt internetga chiqqach, href="#" o'rniga uning manzilini yozing -->
-        <a class="btn main magnetic" href="#" aria-disabled="true">Saytni ko'rish</a>
-        <a class="btn magnetic" href="../index.html#aloqa">Menga ham shunday sayt kerak</a>
+        <a class="btn main magnetic" href="../index.html#aloqa">Menga ham shunday sayt kerak</a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- ===== ASOSIY RASM =====
-         Rasm tayyor bo'lgach: Portfolio/images/ papkasiga kafe-1.jpg ni qo'ying va
-         quyidagi <div class="ph"> blokini shu qator bilan almashtiring:
-         <img src="../images/kafe-1.jpg" alt="Kafe saytining bosh sahifasi" width="1600" height="1000" loading="lazy"> -->
+    <!-- ===== ASOSIY RASM ===== -->
     <section class="band p-shot-band">
       <div class="wrap">
         <figure class="browser reveal">
-          <div class="browser-bar"><i></i><i></i><i></i><span>kafe-sayti</span></div>
-          <div class="ph">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>
-            <span>Bu yerga saytning skrinshoti qo'yiladi</span>
-          </div>
+          <div class="browser-bar"><i></i><i></i><i></i><span>Aroma</span></div>
+          <img src="../images/kafe-1.jpg" alt="Aroma kafesi saytining bosh sahifasi" width="1600" height="1000">
         </figure>
       </div>
     </section>
@@ -118,48 +101,49 @@
       <div class="wrap p-grid">
         <div>
           <h2 class="reveal">Vazifa</h2>
-          <p class="reveal fill" style="--d:.1s">Bu yerga mijoz nima so'raganini 2-3 gapda yozing: qanday kafe, sayt nima uchun kerak edi, qanday muammoni hal qilishi kerak.</p>
+          <p class="reveal" style="--d:.1s">Kichik kafe uchun mehmon menyuni ko'rib, qo'ng'iroq qilmasdan joy band qila oladigan sayt prototipini yaratish. Sayt telefonda ham qulay ishlashi kerak edi.</p>
 
           <h2 class="reveal p-gap">Nima qildim</h2>
-          <!-- Har bir bajarilgan ish uchun bitta <li> -->
           <ul class="features">
-            <li class="reveal" style="--d:.05s"><b>Menyu</b><span class="fill">Menyu qanday ko'rsatilganini yozing</span></li>
-            <li class="reveal" style="--d:.1s"><b>Ish vaqti</b><span class="fill">Qanday ko'rinishda chiqishini yozing</span></li>
-            <li class="reveal" style="--d:.15s"><b>Manzil</b><span class="fill">Xarita yoki yo'l tushuntirishi bormi, yozing</span></li>
-            <li class="reveal" style="--d:.2s"><b>Buyurtma tugmasi</b><span class="fill">Tugma bosilganda nima bo'lishini yozing</span></li>
+            <li class="reveal" style="--d:.05s"><b>Menyu</b><span>Kofe, shirinliklar va sovuq ichimliklar bo'limlarga ajratilgan, narxlari bilan</span></li>
+            <li class="reveal" style="--d:.1s"><b>Joy band qilish</b><span>Forma ism, telefon, sana va vaqtni tekshiradi, bron ma'lumotlar bazasiga saqlanadi</span></li>
+            <li class="reveal" style="--d:.15s"><b>Admin panel</b><span>Bronlarni ko'rish, tasdiqlash va o'chirish uchun alohida sahifa</span></li>
+            <li class="reveal" style="--d:.2s"><b>Ish vaqti va manzil</b><span>Aloqa bo'limida ko'rsatilgan, sayt hozir ochiq yoki yopiqligini ham aytadi</span></li>
+            <li class="reveal" style="--d:.25s"><b>Dizayn</b><span>Telefonga moslashgan, yorug' va qorong'i mavzu, animatsiyalar</span></li>
           </ul>
 
           <h2 class="reveal p-gap">Natija</h2>
-          <p class="reveal fill" style="--d:.1s">Loyiha tugagach, natijani yozing. Faqat haqiqiy ma'lumot: masalan, mijozning o'z so'zlari yoki sayt qachon ishga tushgani.</p>
+          <p class="reveal" style="--d:.1s">Kompyuterda to'liq ishlaydigan prototip tayyor: menyu serverdan yuklanadi, bronlar saqlanadi va admin panelda ko'rinadi. Sayt hozircha internetga joylanmagan. Rasmlardagi telefon raqami, reyting va boshqa raqamlar namuna uchun.</p>
         </div>
 
         <!-- Yon panel: qisqa ma'lumotlar -->
         <aside class="p-side reveal" style="--d:.15s">
           <ul class="facts">
-            <li><span>Holat</span><b>Tayyorlanmoqda</b></li>
-            <li><span>Mijoz</span><b class="fill">Kafe nomi</b></li>
-            <li><span>Muddat</span><b class="fill">Masalan, 2 hafta</b></li>
-            <li><span>Mening ishim</span><b class="fill">Dizayn va sahifa yozish</b></li>
+            <li><span>Holat</span><b>Prototip</b></li>
+            <li><span>Kafe nomi</span><b>Aroma</b></li>
+            <li><span>Loyiha turi</span><b>Amaliy loyiha</b></li>
+            <li><span>Mening ishim</span><b>Dizayn va dasturlash</b></li>
           </ul>
           <h3 class="p-side-title">Texnologiyalar</h3>
-          <!-- Loyihada aslida ishlatgan texnologiyalarni qoldiring -->
           <div class="chips">
-            <span class="fill">HTML</span>
-            <span class="fill">CSS</span>
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>Python</span>
+            <span>SQLite</span>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- ===== QO'SHIMCHA RASMLAR (ixtiyoriy) =====
-         Kerak bo'lmasa, butun bo'limni o'chirib tashlang -->
+    <!-- ===== TELEFONDAGI KO'RINISH ===== -->
     <section class="band alt">
       <div class="wrap">
         <h2 class="reveal">Telefonda ko'rinishi</h2>
         <div class="gallery">
-          <div class="phone reveal" style="--d:.05s"><div class="ph"><span>kafe-2.jpg</span></div></div>
-          <div class="phone reveal" style="--d:.15s"><div class="ph"><span>kafe-3.jpg</span></div></div>
-          <div class="phone reveal" style="--d:.25s"><div class="ph"><span>kafe-4.jpg</span></div></div>
+          <div class="phone reveal" style="--d:.05s"><img src="../images/kafe-2.jpg" alt="Aroma sayti telefonda: bosh sahifa" width="780" height="1560" loading="lazy"></div>
+          <div class="phone reveal" style="--d:.15s"><img src="../images/kafe-3.jpg" alt="Aroma sayti telefonda: menyu" width="780" height="1560" loading="lazy"></div>
+          <div class="phone reveal" style="--d:.25s"><img src="../images/kafe-4.jpg" alt="Aroma sayti telefonda: joy band qilish" width="780" height="1560" loading="lazy"></div>
         </div>
       </div>
     </section>

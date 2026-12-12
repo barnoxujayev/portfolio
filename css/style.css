@@ -807,6 +807,7 @@ footer { padding: 24px max(5vw, 16px); text-align: center; color: var(--mut); fo
   font-weight: 500;
 }
 .browser img { display: block; width: 100%; height: auto; }
+.phone img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 18; object-fit: cover; object-position: top; border-radius: 20px; }
 
 /* Rasm hali yo'q joy (placeholder) */
 .ph {
