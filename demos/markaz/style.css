@@ -1,0 +1,103 @@
+/* Wonders: "suyuq shisha" uslubi. Rangli fon ustida yarim shaffof, xiralashtiruvchi panellar */
+:root { --ink: #17132e; --mut: #4a4668; --accent: #5b34f2; --ease: cubic-bezier(.22, 1, .36, 1); }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { margin: 0; color: var(--ink); background: #eeeafd; font: 17px/1.6 -apple-system, "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3 { line-height: 1.1; margin: 0 0 12px; letter-spacing: -.02em; }
+h1 { font-size: clamp(40px, 7vw, 80px); }
+h1 span { background: linear-gradient(90deg, #5b34f2, #d6337c, #5b34f2) 0 0 / 200%; background-clip: text; -webkit-background-clip: text; color: transparent; animation: shine 6s linear infinite; }
+h2 { font-size: clamp(28px, 4vw, 44px); text-align: center; margin-bottom: 26px; }
+@keyframes shine { to { background-position: -200% 0; } }
+
+/* Suzib yuruvchi rangli dog'lar: shisha ular ustida chiroyli ko'rinadi */
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+.bg i { position: absolute; width: 55vmax; aspect-ratio: 1; border-radius: 50%; filter: blur(70px); opacity: .55; animation: float 18s ease-in-out infinite alternate; }
+.bg i:nth-child(1) { background: #8b6bff; top: -20vmax; left: -10vmax; }
+.bg i:nth-child(2) { background: #5ee0e6; top: 30vh; right: -25vmax; animation-delay: -6s; }
+.bg i:nth-child(3) { background: #ff9ac4; bottom: -30vmax; left: 15vw; animation-delay: -12s; }
+@keyframes float { to { translate: 9vmax 7vmax; scale: 1.15; } }
+
+.glass {
+  position: relative;
+  background: rgba(255, 255, 255, .48);
+  backdrop-filter: blur(22px) saturate(1.8);
+  -webkit-backdrop-filter: blur(22px) saturate(1.8);
+  border: 1px solid rgba(255, 255, 255, .75);
+  box-shadow: inset 0 1px 1px #fff, inset 0 -8px 20px rgba(255, 255, 255, .25), 0 18px 40px -20px rgba(50, 30, 130, .4);
+}
+/* Sichqoncha ortidan yuradigan yorug'lik (koordinatani script.js beradi) */
+.card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(260px circle at var(--x, 50%) var(--y, -100%), rgba(255, 255, 255, .7), transparent 60%); opacity: 0; transition: opacity .3s; }
+.card:hover::after { opacity: 1; }
+.card { border-radius: 30px; padding: 28px; }
+
+nav { position: sticky; top: 14px; z-index: 5; width: min(960px, calc(100% - 24px)); margin: 14px auto 0; display: flex; align-items: center; gap: 22px; padding: 10px 10px 10px 24px; border-radius: 99px; }
+nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+.logo { margin-right: auto; font-size: 20px; letter-spacing: -.02em; }
+.btn { display: inline-block; border: 0; border-radius: 99px; padding: 13px 26px; cursor: pointer; font-family: inherit; font-size: 16px; font-weight: 600; text-decoration: none; color: #fff !important; background: var(--accent);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .6), 0 10px 24px -10px var(--accent); transition: scale .3s var(--ease); }
+.btn:hover { scale: 1.05; }
+.btn:active { scale: .96; }
+.btn.soft { color: var(--ink) !important; background: rgba(255, 255, 255, .6); box-shadow: inset 0 1px 1px #fff, 0 10px 24px -14px #321e82; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+header, main, footer { width: min(960px, calc(100% - 32px)); margin: 0 auto; }
+header { text-align: center; padding: 90px 0 30px; }
+header p { font-size: 20px; color: var(--mut); max-width: 46ch; margin: 0 auto 28px; }
+header h1, header p, .acts { animation: rise 1s var(--ease) 1s both; }
+header p { animation-delay: 1.15s; }
+.acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; animation-delay: 1.3s; }
+@keyframes rise { from { opacity: 0; translate: 0 30px; filter: blur(10px); } }
+.week { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 64px; }
+.week div { border-radius: 26px; padding: 22px; display: grid; }
+.week small { color: var(--mut); }
+.week b { font-size: 22px; }
+section { padding: 56px 0; }
+
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); width: min(460px, 100%); margin: 0 auto 18px; padding: 5px; border-radius: 99px; }
+.tabs button { position: relative; z-index: 1; border: 0; background: none; padding: 10px 4px; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 600; color: var(--ink); border-radius: 99px; }
+/* Tanlangan tugma ostida suriluvchi shisha "tomchi" */
+.pill { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 3); border-radius: 99px; background: #fff; box-shadow: 0 6px 16px -8px #321e82; transition: translate .5s var(--ease); }
+#course p { color: var(--mut); }
+#course.swap { animation: rise .5s var(--ease); }
+dl { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 0; }
+dt { font-size: 14px; color: var(--mut); }
+dd { margin: 0; font-size: 22px; font-weight: 700; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+.grid h3 { font-size: 21px; }
+.grid p { margin: 0; color: var(--mut); }
+
+form, .box { display: grid; gap: 14px; width: min(480px, 100%); margin: 0 auto; }
+label { display: grid; gap: 5px; font-weight: 600; font-size: 15px; }
+input, select { font: inherit; color: var(--ink); padding: 12px 16px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, .9); background: rgba(255, 255, 255, .75); }
+input:user-invalid { border-color: #c62a5a; }
+#msg { margin: 0; font-weight: 600; min-height: 1.6em; }
+footer { text-align: center; padding: 30px 0; font-size: 14px; color: var(--mut); }
+footer a { color: var(--accent); margin-left: 12px; }
+
+/* Saytga kirish animatsiyasi */
+.intro { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: linear-gradient(135deg, #cfc2ff, #c4f1f3, #ffd3e5); pointer-events: none; animation: leave .7s var(--ease) 1s forwards; }
+.intro b { padding: 26px 54px; border-radius: 99px; font-size: clamp(34px, 8vw, 64px); animation: rise .7s var(--ease); }
+@keyframes leave { to { opacity: 0; scale: 1.15; filter: blur(14px); visibility: hidden; } }
+
+/* Aylantirganda paydo bo'lish. "js" klassi bo'lmasa, hammasi ko'rinadi */
+.js .reveal { opacity: 0; translate: 0 36px; }
+.reveal { transition: opacity .9s var(--ease), translate .9s var(--ease); }
+.js .reveal.show { opacity: 1; translate: 0 0; }
+
+/* Admin panel */
+.row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; border-radius: 22px; padding: 16px 20px; }
+.row a { color: var(--accent); }
+
+@media (max-width: 700px) {
+  nav { gap: 12px; }
+  nav a[href^="#kurslar"], nav a[href^="#yol"] { display: none; }
+  .week { grid-template-columns: 1fr; margin-top: 40px; }
+  header { padding-top: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+  .intro { display: none; }
+  .js .reveal { opacity: 1; translate: none; }
+}

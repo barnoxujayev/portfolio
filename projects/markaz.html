@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>O'quv markazi sayti, Barnoxujayev Nasibali loyihasi</title>
+  <meta name="description" content="O'quv markazi uchun namuna sayt: kurslar, o'qish yo'li va ro'yxatdan o'tish formasi.">
+  <meta name="theme-color" content="#1f4fff">
+  <link rel="canonical" href="https://barnoxujayev.github.io/portfolio/projects/markaz.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://barnoxujayev.github.io/portfolio/projects/markaz.html">
+  <meta property="og:locale" content="uz_UZ">
+  <meta property="og:title" content="O'quv markazi sayti, Barnoxujayev Nasibali loyihasi">
+  <meta name="description" content="O'quv markazi uchun namuna sayt: kurslar, o'qish yo'li va ro'yxatdan o'tish formasi.">
+  <meta property="og:image" content="https://barnoxujayev.github.io/portfolio/images/markaz-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Bu sahifa "projects" papkasi ichida, shuning uchun umumiy fayllarga "../" bilan bir papka yuqoriga chiqamiz -->
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Shrift sahifa chizilishini to'xtatmasin: avval "preload" bilan yuklanadi, tayyor bo'lgach ulanadi -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="../css/style.css">
+
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      const t = localStorage.getItem('theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <script src="../js/script.js" defer></script>
+</head>
+
+<!-- --accent = shu loyihaning rangi (bosh sahifadagi kartochka rangi bilan bir xil) -->
+<body class="project-page" style="--accent:#5b34f2">
+
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- ===== MENYU (bosh sahifadagi bilan bir xil, havolalar ../index.html ga olib boradi) ===== -->
+  <nav id="nav">
+    <div class="wrap">
+      <a class="logo" href="../index.html">
+        <svg class="bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+        Nasibali
+      </a>
+      <ul id="menu">
+        <li><a href="../index.html#xizmatlar">Xizmatlar</a></li>
+        <li><a href="../index.html#konikmalar">Ko'nikmalar</a></li>
+        <li><a class="active" href="../index.html#loyihalar">Loyihalar</a></li>
+        <li><a href="../index.html#haqimda">Men haqimda</a></li>
+        <li><a href="../index.html#aloqa">Aloqa</a></li>
+      </ul>
+      <button class="icon-btn" id="theme" type="button" aria-label="Yorug' yoki qorong'i mavzu">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn burger" id="burger" type="button" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== LOYIHA BOSH QISMI ===== -->
+  <header class="band hero p-hero" id="bosh">
+    <div class="wrap">
+      <a class="back in" href="../index.html#loyihalar" style="--d:0s">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        Barcha loyihalar
+      </a>
+
+      <span class="st done in" style="--d:.05s">Prototip</span>
+      <h1 class="in" style="--d:.12s">O'quv markazi sayti</h1>
+      <p class="p-lead in" style="--d:.22s">O'quv markazi uchun namuna sayt. Markaz nomi, narxlar va o'qituvchilar o'ylab topilgan, haqiqiy buyurtmachi yo'q.</p>
+
+      <div class="acts in" style="--d:.32s">
+        <a class="btn magnetic" href="../demos/markaz/index.html">Saytni ko'rish</a>
+        <a class="btn main magnetic" href="../index.html#aloqa">Menga ham shunday sayt kerak</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== ASOSIY RASM ===== -->
+    <section class="band p-shot-band">
+      <div class="wrap">
+        <figure class="browser reveal">
+          <div class="browser-bar"><i></i><i></i><i></i><span>Wonders</span></div>
+          <img src="../images/markaz-1.jpg" alt="O'quv markazi saytining bosh sahifasi" width="1600" height="1000">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== LOYIHA HAQIDA ===== -->
+    <section class="band">
+      <div class="wrap p-grid">
+        <div>
+          <h2 class="reveal">Vazifa</h2>
+          <p class="reveal" style="--d:.1s">Ota-ona va o'quvchi kurslarni tez solishtirib, telefondan yozila oladigan sayt namunasini yaratish.</p>
+
+          <h2 class="reveal p-gap">Nima qildim</h2>
+          <ul class="features">
+            <li class="reveal"><b>Server va admin panel</b><span>Arizalar ma'lumotlar bazasiga saqlanadi, xodim parol bilan kirib ko'radi va o'chiradi. Internetdagi namoyishda server ulanmagan</span></li>
+            <li class="reveal"><b>Kurslar</b><span>Uchta kurs tugma bilan almashadi: davomiyligi, darslar soni va namuna narxi</span></li>
+            <li class="reveal" style="--d:.1s"><b>O'qish yo'li</b><span>Yangi o'quvchi uchun to'rt qadam</span></li>
+            <li class="reveal" style="--d:.15s"><b>Ro'yxatdan o'tish</b><span>Forma va server maydonlarni tekshiradi</span></li>
+            <li class="reveal" style="--d:.2s"><b>Dizayn</b><span>Shaffof shisha uslubi, animatsiyalar, telefonga moslashgan</span></li>
+          </ul>
+
+          <h2 class="reveal p-gap">Natija</h2>
+          <p class="reveal" style="--d:.1s">Ishlaydigan namuna sayt tayyor, uni yuqoridagi tugma orqali ko'rish mumkin.</p>
+        </div>
+
+        <!-- Yon panel: qisqa ma'lumotlar -->
+        <aside class="p-side reveal" style="--d:.15s">
+          <ul class="facts">
+            <li><span>Holat</span><b>Prototip</b></li>
+            <li><span>Markaz nomi</span><b>Wonders (namuna)</b></li>
+            <li><span>Loyiha turi</span><b>Amaliy loyiha</b></li>
+            <li><span>Mening ishim</span><b>Dizayn va dasturlash</b></li>
+          </ul>
+          <h3 class="p-side-title">Texnologiyalar</h3>
+          <div class="chips">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>Python</span>
+            <span>SQLite</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== TELEFONDAGI KO'RINISH ===== -->
+    <section class="band alt">
+      <div class="wrap">
+        <h2 class="reveal">Telefonda ko'rinishi</h2>
+        <div class="gallery">
+          <div class="phone reveal" style="--d:.05s"><img src="../images/markaz-2.jpg" alt="Telefonda: bosh sahifa" width="780" height="1560" loading="lazy"></div>
+          <div class="phone reveal" style="--d:.15s"><img src="../images/markaz-3.jpg" alt="Telefonda: kurslar" width="780" height="1560" loading="lazy"></div>
+          <div class="phone reveal" style="--d:.25s"><img src="../images/markaz-4.jpg" alt="Telefonda: ro'yxatdan o'tish" width="780" height="1560" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ALOQAGA CHAQIRUV ===== -->
+    <section class="band contact">
+      <div class="wrap p-cta">
+        <h2 class="reveal">Sizga ham shunday sayt kerakmi?</h2>
+        <p class="lead reveal" style="--d:.1s">G'oyangizni yozing, qisqa vaqt ichida javob beraman va narxini kelishib olamiz.</p>
+        <div class="acts reveal" style="--d:.2s">
+          <a class="btn yel magnetic" href="https://t.me/barnokhujayev" target="_blank" rel="noopener">Telegram'da yozish</a>
+          <a class="btn on-blue magnetic" href="../index.html#loyihalar">Boshqa loyihalar</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="yr"></span> Barnoxujayev Nasibali, Qarshi</footer>
+
+  <a class="to-top" id="toTop" href="#bosh" aria-label="Sahifa boshiga qaytish">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </a>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wonders o'quv markazi</title>
+  <meta name="description" content="Wonders o'quv markazi: ingliz tili, matematika va kompyuter kurslari.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236d4aff'/%3E%3Cpath d='M7 10l4 12 5-9 5 9 4-12' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="intro" aria-hidden="true"><b class="glass">Wonders</b></div>
+  <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <nav class="glass">
+    <b class="logo">Wonders</b>
+    <a href="#kurslar">Kurslar</a>
+    <a href="#yol">O'qish yo'li</a>
+    <a href="admin.html">Kirish</a>
+    <a class="btn" href="#yozilish">Yozilish</a>
+  </nav>
+
+  <header>
+    <h1>Bilim olamida <span>mo'jizalar</span> boshlanadi</h1>
+    <p>Ingliz tili, matematika va kompyuter savodxonligi. Kichik guruhlar va aniq o'quv rejasi</p>
+    <div class="acts">
+      <a class="btn" href="#yozilish">Sinov darsiga yozilish</a>
+      <a class="btn soft" href="#kurslar">Kurslarni ko'rish</a>
+    </div>
+    <div class="week reveal">
+      <div class="glass"><small>Du, Chor, Ju</small><b>Ingliz tili</b></div>
+      <div class="glass"><small>Se, Pay, Sha</small><b>Matematika</b></div>
+      <div class="glass"><small>Shanba</small><b>Kompyuter</b></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="kurslar" class="reveal">
+      <h2>Kursni tanlang</h2>
+      <div class="tabs glass">
+        <span class="pill"></span>
+        <button type="button" class="on" data-k="ingliz">Ingliz tili</button>
+        <button type="button" data-k="matem">Matematika</button>
+        <button type="button" data-k="komp">Kompyuter</button>
+      </div>
+      <article class="glass card" id="course">
+        <h3 id="c-name">Ingliz tili</h3>
+        <p id="c-text">Noldan boshlab erkin gaplashishgacha: grammatika, lug'at va suhbat mashqlari</p>
+        <dl>
+          <div><dt>Davomiyligi</dt><dd id="c-time">6 oy</dd></div>
+          <div><dt>Darslar</dt><dd id="c-week">Haftada 3 marta</dd></div>
+          <div><dt>Oylik to'lov</dt><dd id="c-price">300 000 so'm</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <section id="yol">
+      <h2 class="reveal">O'qish yo'li</h2>
+      <div class="grid">
+        <div class="glass card reveal"><h3>Sinov darsi</h3><p>Darajangizni aniqlaymiz</p></div>
+        <div class="glass card reveal"><h3>Guruh tanlash</h3><p>Vaqt va darajaga mos guruh</p></div>
+        <div class="glass card reveal"><h3>Muntazam darslar</h3><p>Har darsdan keyin uy vazifasi</p></div>
+        <div class="glass card reveal"><h3>Oylik test</h3><p>Natijangizni o'zingiz ko'rasiz</p></div>
+      </div>
+    </section>
+
+    <section id="yozilish" class="reveal">
+      <h2>Ro'yxatdan o'tish</h2>
+      <form id="form" class="glass card">
+        <label>Ismingiz<input name="ism" required minlength="2" maxlength="60" autocomplete="name"></label>
+        <label>Telefon<input name="tel" type="tel" required pattern="[+0-9 ]{12,19}" placeholder="+998 90 123 45 67" autocomplete="tel"></label>
+        <label>Kurs<select name="kurs"><option>Ingliz tili</option><option>Matematika</option><option>Kompyuter</option></select></label>
+        <button class="btn" type="submit">Yozilish</button>
+        <p id="msg" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>Namuna sayt, ma'lumotlar haqiqiy emas <a href="../../projects/markaz.html">Portfolioga qaytish</a></footer>
+</body>
+</html>
