@@ -51,25 +51,7 @@ const projects = [
 // Aloqa ma'lumotlari js/contacts.js faylidan keladi (inglizcha sahifada u ulanmagan, ro'yxat bo'sh bo'ladi)
 const contacts = window.CONTACTS || [];
 
-// Faqat inglizcha sahifada: haqiqiy skrinshotli kartochkalar va uchta demo loyiha.
-// Rasm yo'llari en/index.html ga nisbatan yoziladi ("../" = bir papka yuqoriga)
-if (EN) {
-  projects[1].img = '../images/kafe-1.jpg';
-  projects[1].alt = 'Screenshot of the Aroma cafe website';
-  projects[2].img = '../images/markaz-1.jpg';
-  projects[2].alt = 'Screenshot of the learning center website';
-  projects.push(
-    { t: 'Coffee shop landing page', d: 'A landing page for a coffee shop: story, menu with prices and opening hours.',
-      c: '#3b2418', s: 'Demo project', done: true, u: 'demos/coffee/',
-      img: '../images/demo-coffee.jpg', alt: 'Screenshot of the coffee shop demo landing page' },
-    { t: 'Fitness gym landing page', d: 'A bold landing page for a gym: classes, membership plans and a weekly schedule.',
-      c: '#0d0f12', s: 'Demo project', done: true, u: 'demos/gym/',
-      img: '../images/demo-gym.jpg', alt: 'Screenshot of the fitness gym demo landing page' },
-    { t: 'Restaurant menu page', d: 'A menu page with sections you can filter, prices and dietary notes.',
-      c: '#1f3a2e', s: 'Demo project', done: true, u: 'demos/restaurant/',
-      img: '../images/demo-restaurant.jpg', alt: 'Screenshot of the restaurant menu demo page' }
-  );
-}
+// Inglizcha sahifada loyiha kartochkalari en/index.html ning o'zida statik yozilgan.
 
 // Lentadagi so'zlar (xizmatlaringiz va texnologiyalaringiz)
 const words = EN
@@ -90,7 +72,8 @@ const box = document.getElementById('cl');
 const track = document.getElementById('track');
 
 // Ko'nikmalar. Kenglik hozircha 0, uni "data-v" ichida saqlab qo'yamiz
-if (skillsBox) skillsBox.innerHTML = skills.map((s, i) => `
+// Inglizcha sahifada bu bloklar HTML'ning o'zida tayyor yozilgan: u holda skript ularni qayta chizmaydi
+if (skillsBox && !skillsBox.childElementCount) skillsBox.innerHTML = skills.map((s, i) => `
   <div class="sk reveal" style="--d:${i * 0.08}s">
     <b>${s.n}</b>
     <div class="bar"><i class="${s.l ? 'learn' : ''}" data-v="${s.v}"></i></div>
@@ -98,7 +81,7 @@ if (skillsBox) skillsBox.innerHTML = skills.map((s, i) => `
   </div>`).join('');
 
 // Loyihalar. "u" (havola) bor loyihada "Batafsil" tugmasi chiqadi
-if (projBox) projBox.innerHTML = projects.map((p, i) => `
+if (projBox && !projBox.childElementCount) projBox.innerHTML = projects.map((p, i) => `
   <article class="pc tilt reveal" style="--d:${i * 0.12}s">
     ${p.img
       ? `<div class="shot has-img" style="background:${p.c}"><img src="${p.img}" alt="${p.alt || ''}" width="1600" height="1000" loading="lazy"></div>`

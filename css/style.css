@@ -401,6 +401,19 @@ nav ul a.active::after, nav ul a:hover::after { transform: scaleX(1); }
 .lb.s { font-weight: 500; font-size: 2.17cqw; color: var(--mut); }
 .lb.m { translate: -50% 0; }
 .lb.site { translate: -50% 0; font-weight: 800; font-size: 3cqw; color: #fff; animation: appear .8s 2s both; }
+/* Inglizcha sahifa: lavozim H1 ostida alohida qator */
+.hero .role { font-size: clamp(18px, 2.6vw, 28px); font-weight: 500; color: var(--mut); max-width: none; margin: -4px 0 18px; }
+
+/* Inglizcha sahifa: yorliq va qiymat alohida teglarda (h3/p, dt/dd), ko'rinishi avvalgidek */
+.sk h3 { font-size: 17px; margin: 0; line-height: 1.3; }
+.sk p { margin: 0; color: var(--mut); font-size: 14px; white-space: nowrap; }
+.facts > div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 8px; border-bottom: 1px solid var(--line); border-radius: 6px; }
+.facts > div:hover { background: var(--card); }
+dl.facts { margin: 0; }
+.facts dt { color: var(--mut); }
+.facts dd { margin: 0; font-weight: 700; text-align: right; }
+.features h3 { font-size: 16px; margin: 0; line-height: 1.3; }
+.p-grid .features p { margin: 0; font-size: 16px; color: var(--mut); }
 .lbl { font: 700 17px Archivo, sans-serif; fill: var(--ink); }
 .sub { font: 500 13px Archivo, sans-serif; fill: var(--mut); }
 .site-label { font: 800 18px Archivo, sans-serif; fill: #fff; }
