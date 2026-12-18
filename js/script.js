@@ -2,6 +2,11 @@
 // 0. YORDAMCHI SOZLAMALAR
 // =========================================================
 
+// Sahifa tili: <html lang="en"> bo'lsa ingliz tilidagi matnlar ishlatiladi.
+// t('o'zbekcha', 'english') ikki matndan keraklisini qaytaradi
+const EN = document.documentElement.lang === 'en';
+const t = (uz, en) => (EN ? en : uz);
+
 // Foydalanuvchi tizimda "animatsiyalarni kamaytirish"ni yoqganmi? (true / false)
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -22,28 +27,34 @@ function showToast(text) {
 // =========================================================
 // 1. MA'LUMOTLAR: ko'nikmalar, loyihalar, aloqa
 // =========================================================
+const core = t('Asosiy', 'Core');
 const skills = [
-  { n: 'HTML', v: 85, t: 'Asosiy' },
-  { n: 'CSS', v: 80, t: 'Asosiy' },
-  { n: 'Responsive dizayn', v: 70, t: 'Asosiy' },
-  { n: 'JavaScript', v: 30, t: "O'rganilmoqda", l: true },
-  { n: 'Word, Excel', v: 80, t: 'Asosiy' }
+  { n: 'HTML', v: 85, t: core },
+  { n: 'CSS', v: 80, t: core },
+  { n: t('Responsive dizayn', 'Responsive design'), v: 70, t: core },
+  { n: 'JavaScript', v: 30, t: t("O'rganilmoqda", 'Learning'), l: true },
+  { n: 'Word, Excel', v: 80, t: core }
 ];
 
 const projects = [
-  { t: 'Shaxsiy portfolio', d: "Siz hozir ko'rib turgan sayt. HTML va CSS'da, telefonga moslashgan.", c: '#1f4fff', s: 'Tayyor', done: true },
-  { t: 'Kafe uchun sayt', d: 'Aroma kafesi uchun prototip: menyu, joy band qilish, ish vaqti va manzil.', c: '#e8743b', s: 'Prototip', done: true, u: 'projects/kafe.html' },
-  { t: "O'quv markazi landing page", d: "Namuna sayt: kurslar, o'qish yo'li va ro'yxatdan o'tish formasi.", c: '#5b34f2', s: 'Prototip', done: true, u: 'projects/markaz.html' }
+  { t: t('Shaxsiy portfolio', 'Personal portfolio'),
+    d: t("Siz hozir ko'rib turgan sayt. HTML va CSS'da, telefonga moslashgan.", 'The site you are looking at right now. Built with HTML and CSS, adapted for phones.'),
+    c: '#1f4fff', s: t('Tayyor', 'Done'), done: true },
+  { t: t('Kafe uchun sayt', 'Cafe website'),
+    d: t('Aroma kafesi uchun prototip: menyu, joy band qilish, ish vaqti va manzil.', 'A prototype for the Aroma cafe: menu, table booking, opening hours and address.'),
+    c: '#e8743b', s: t('Prototip', 'Prototype'), done: true, u: 'projects/kafe.html' },
+  { t: t("O'quv markazi landing page", 'Learning center landing page'),
+    d: t("Namuna sayt: kurslar, o'qish yo'li va ro'yxatdan o'tish formasi.", 'A sample site: courses, learning path and a sign-up form.'),
+    c: '#5b34f2', s: t('Prototip', 'Prototype'), done: true, u: 'projects/markaz.html' }
 ];
 
-const contacts = [
-  { k: 'Telegram', v: '@barnokhujayev', h: 'https://t.me/barnokhujayev' },
-  { k: 'Telefon', v: '+998 90 070 14 24', h: 'tel:+998900701424' },
-  { k: 'Email', v: 'barnoxojayevnasibalixan2005@gmail.com', h: 'mailto:barnoxojayevnasibalixan2005@gmail.com' }
-];
+// Aloqa ma'lumotlari js/contacts.js faylidan keladi (inglizcha sahifada u ulanmagan, ro'yxat bo'sh bo'ladi)
+const contacts = window.CONTACTS || [];
 
 // Lentadagi so'zlar (xizmatlaringiz va texnologiyalaringiz)
-const words = ['Landing page', 'Moslashuvchan dizayn', 'Yangilash va tuzatish', 'HTML', 'CSS', 'JavaScript', 'Tez yuklanish'];
+const words = EN
+  ? ['Landing page', 'Responsive design', 'Updates and fixes', 'HTML', 'CSS', 'JavaScript', 'Fast loading']
+  : ['Landing page', 'Moslashuvchan dizayn', 'Yangilash va tuzatish', 'HTML', 'CSS', 'JavaScript', 'Tez yuklanish'];
 
 
 // =========================================================
@@ -82,7 +93,7 @@ if (projBox) projBox.innerHTML = projects.map((p, i) => `
       <p>${p.d}</p>
       <div class="pc-foot">
         <span class="st ${p.done ? 'done' : ''}">${p.s}</span>
-        ${p.u ? `<a class="more" href="${p.u}">Batafsil<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` : ''}
+        ${p.u ? `<a class="more" href="${p.u}">${t('Batafsil', 'Details')}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` : ''}
       </div>
     </div>
   </article>`).join('');
@@ -92,7 +103,7 @@ if (box) box.innerHTML = contacts.map((c, i) => `
   <div class="ci">
     <small>${c.k}</small>
     <a href="${c.h}" ${c.h.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>${c.v}</a>
-    <button type="button" data-i="${i}">Nusxa olish</button>
+    <button type="button" data-i="${i}">${t('Nusxa olish', 'Copy')}</button>
   </div>`).join('');
 
 // Lenta: so'zlar orasiga chaqmoq belgisi. Ikki marta takrorlaymiz,
@@ -166,7 +177,7 @@ const menu = document.getElementById('menu');
 function setMenu(open) {
   menu.classList.toggle('open', open);
   burger.setAttribute('aria-expanded', open);            // ekran o'quvchi dasturlar uchun
-  burger.setAttribute('aria-label', open ? 'Menyuni yopish' : 'Menyuni ochish');
+  burger.setAttribute('aria-label', open ? t('Menyuni yopish', 'Close menu') : t('Menyuni ochish', 'Open menu'));
 }
 
 burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
@@ -254,12 +265,12 @@ if (box) box.addEventListener('click', async e => {
   if (!b) return;
   try {
     await navigator.clipboard.writeText(contacts[b.dataset.i].v);
-    b.textContent = 'Nusxa olindi';
+    b.textContent = t('Nusxa olindi', 'Copied');
     b.classList.add('ok');
-    showToast(contacts[b.dataset.i].k + ' nusxalandi');
-    setTimeout(() => { b.textContent = 'Nusxa olish'; b.classList.remove('ok'); }, 1800);
+    showToast(contacts[b.dataset.i].k + t(' nusxalandi', ' copied'));
+    setTimeout(() => { b.textContent = t('Nusxa olish', 'Copy'); b.classList.remove('ok'); }, 1800);
   } catch (err) {
-    b.textContent = "Qo'lda belgilang";
+    b.textContent = t("Qo'lda belgilang", 'Select it manually');
   }
 });
 
@@ -281,9 +292,9 @@ if (phone) phone.addEventListener('input', () => {
 
 // Har bir maydon uchun qoida: to'g'ri bo'lsa true, xato bo'lsa xato matni qaytadi
 const rules = {
-  name: v => v.trim().length >= 2 || 'Ismingizni yozing, kamida 2 ta harf',
-  phone: v => /^\+998\d{9}$/.test(v.replace(/\s/g, '')) || "Raqamni to'liq yozing, masalan +998 90 123 45 67",
-  msg: v => v.trim().length >= 10 || "Xabar kamida 10 ta belgidan iborat bo'lsin"
+  name: v => v.trim().length >= 2 || t('Ismingizni yozing, kamida 2 ta harf', 'Enter your name, at least 2 letters'),
+  phone: v => /^\+998\d{9}$/.test(v.replace(/\s/g, '')) || t("Raqamni to'liq yozing, masalan +998 90 123 45 67", 'Enter the full number, for example +998 90 123 45 67'),
+  msg: v => v.trim().length >= 10 || t("Xabar kamida 10 ta belgidan iborat bo'lsin", 'The message must be at least 10 characters')
 };
 
 // Bitta maydonni tekshiradi va xatoni ostida ko'rsatadi
@@ -312,18 +323,19 @@ if (form) form.addEventListener('submit', async e => {
     return;
   }
 
-  const text =
-    `Assalomu alaykum. Ismim ${form.elements.name.value.trim()}.\n` +
-    `Telefon: ${form.elements.phone.value}\n\n` +
-    form.elements.msg.value.trim();
+  const text = EN
+    ? `Hello. My name is ${form.elements.name.value.trim()}.\nPhone: ${form.elements.phone.value}\n\n` + form.elements.msg.value.trim()
+    : `Assalomu alaykum. Ismim ${form.elements.name.value.trim()}.\n` +
+      `Telefon: ${form.elements.phone.value}\n\n` +
+      form.elements.msg.value.trim();
 
   // Matnni nusxalab ham qo'yamiz: agar Telegram uni o'zi qo'ymasa, joylashtirish oson bo'ladi
   try { await navigator.clipboard.writeText(text); } catch (err) {}
 
   // encodeURIComponent = bo'sh joy, yangi qator kabi belgilarni havolaga mos ko'rinishga o'giradi
-  window.open('https://t.me/barnokhujayev?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  window.open('https://t.me/' + window.TELEGRAM_USER + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
 
-  showToast('Telegram ochilmoqda. Xabar matni nusxalandi, kerak bo\'lsa joylashtiring');
+  showToast(t("Telegram ochilmoqda. Xabar matni nusxalandi, kerak bo'lsa joylashtiring", 'Opening Telegram. The message text was copied, paste it if needed'));
   form.reset();
   phone.value = '+998 ';
 });

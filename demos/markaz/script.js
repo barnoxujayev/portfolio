@@ -58,3 +58,10 @@ form.addEventListener('submit', async e => {
   }
   button.disabled = false;
 });
+
+// Inglizcha portfoliodan kelgan mehmon uchun "qaytish" havolasi inglizcha sahifaga olib boradi
+if (location.search.includes('from=en')) {
+  const back = document.querySelector('footer a');
+  back.href = '../../en/projects/markaz.html';
+  back.textContent = 'Back to portfolio';
+}
