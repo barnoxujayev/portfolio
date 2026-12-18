@@ -391,6 +391,16 @@ nav ul a.active::after, nav ul a:hover::after { transform: scaleX(1); }
 .site-box { transform-box: fill-box; transform-origin: center; animation: pop .8s var(--ease) 2s both; }
 @keyframes pop { from { opacity: 0; scale: .5; } }
 
+/* Inglizcha sxema yozuvlari: matn HTML'da emas, CSS orqali chiziladi (data-t atributidan).
+   Shunda qidiruv tizimlari va matnni nusxalash vositalari ularni bitta uzun "qator" qilib o'qimaydi.
+   Hajm konteyner kengligiga bog'liq (cqw), shuning uchun sxema bilan birga kichrayadi */
+.sch.live { container-type: inline-size; }
+.lb { position: absolute; white-space: nowrap; line-height: 1; pointer-events: none; font-family: Archivo, system-ui, sans-serif; user-select: none; }
+.lb::before { content: attr(data-t); }
+.lb.l { font-weight: 700; font-size: 2.83cqw; color: var(--ink); }
+.lb.s { font-weight: 500; font-size: 2.17cqw; color: var(--mut); }
+.lb.m { translate: -50% 0; }
+.lb.site { translate: -50% 0; font-weight: 800; font-size: 3cqw; color: #fff; animation: appear .8s 2s both; }
 .lbl { font: 700 17px Archivo, sans-serif; fill: var(--ink); }
 .sub { font: 500 13px Archivo, sans-serif; fill: var(--mut); }
 .site-label { font: 800 18px Archivo, sans-serif; fill: #fff; }
@@ -562,6 +572,10 @@ nav ul a.active::after, nav ul a:hover::after { transform: scaleX(1); }
 }
 @keyframes skeleton { from { background-position: 100% 0; } to { background-position: -50% 0; } }
 .pc .info { padding: 20px 22px 24px; }
+/* Haqiqiy skrinshotli kartochka: rasm butun maydonni egallaydi, yuqori qismi ko'rinadi */
+.shot.has-img { display: block; padding: 0; }
+.shot.has-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale .6s var(--ease); }
+.pc:hover .shot.has-img img { scale: 1.04; }
 .pc h3 { font-size: 20px; margin-bottom: 6px; }
 .pc p { margin: 0 0 12px; color: var(--mut); }
 .st { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--card); }

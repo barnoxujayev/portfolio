@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Barnoxujayev Nasibali, freelance frontend web developer">
-  <meta property="og:description" content="Fast, mobile-friendly landing pages and websites. Now accepting new orders.">
+  <meta property="og:description" content="Fast, mobile-friendly landing pages and websites.">
   <meta property="og:url" content="https://barnoxujayev.github.io/portfolio/en/">
   <meta property="og:image" content="https://barnoxujayev.github.io/portfolio/og-image-en.png">
   <meta property="og:image:width" content="1200">
@@ -59,16 +59,16 @@
 
   <nav id="nav">
     <div class="wrap">
-      <a class="logo" href="#bosh">
+      <a class="logo" href="#home">
         <svg class="bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
         Nasibali
       </a>
 
       <ul id="menu">
-        <li><a href="#xizmatlar">Services</a></li>
-        <li><a href="#konikmalar">Skills</a></li>
-        <li><a href="#loyihalar">Projects</a></li>
-        <li><a href="#haqimda">About me</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About me</a></li>
       </ul>
 
       <button class="icon-btn" id="theme" type="button" aria-label="Light or dark theme">
@@ -82,7 +82,7 @@
     </div>
   </nav>
 
-  <header class="band hero" id="bosh">
+  <header class="band hero" id="home">
     <div class="wrap">
       <div>
         <span class="tag in" style="--d:.05s"><i class="dot"></i>Now accepting new orders</span>
@@ -93,12 +93,12 @@
         </h1>
         <p class="in" style="--d:.6s">I build clean, fast-loading web pages that look great on phones, for small businesses, learning centers and personal projects.</p>
         <div class="acts in" style="--d:.75s">
-          <a class="btn main magnetic" href="#loyihalar">View projects</a>
-          <a class="btn magnetic" href="#xizmatlar">What I do</a>
+          <a class="btn main magnetic" href="#projects">View projects</a>
+          <a class="btn magnetic" href="#services">What I do</a>
         </div>
       </div>
 
-      <div class="sch in" id="sch" style="--d:.3s" role="img" aria-label="Circuit diagram: current flows from a battery to the HTML, CSS and JavaScript lamps">
+      <div class="sch in live" id="sch" style="--d:.3s" role="img" aria-label="Circuit diagram: current flows from a battery to the HTML, CSS and JavaScript lamps">
         <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid meet">
           <defs>
             <pattern id="g" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" class="grid" fill="none"/></pattern>
@@ -120,22 +120,22 @@
             <line x1="0" y1="-80" x2="0" y2="-30" stroke="var(--ink)" stroke-width="4"/>
             <line x1="0" y1="30" x2="0" y2="80" stroke="var(--ink)" stroke-width="4"/>
           </g>
-          <text class="lbl" x="150" y="226">Energy</text>
-          <text class="sub" x="150" y="248">engineering and code</text>
           <circle class="halo" style="--dl:1.2s" cx="230" cy="90" r="70" fill="url(#glow)"/>
           <use href="#lamp" x="230" y="90"/>
-          <text class="lbl" x="230" y="160" text-anchor="middle">HTML</text>
           <circle class="halo" style="--dl:1.6s" cx="400" cy="90" r="70" fill="url(#glow)"/>
           <use href="#lamp" x="400" y="90"/>
-          <text class="lbl" x="400" y="160" text-anchor="middle">CSS</text>
           <use class="js-lamp" href="#lamp" x="510" y="250"/>
-          <text class="lbl" x="456" y="245" text-anchor="end">JavaScript</text>
-          <text class="sub" x="456" y="266" text-anchor="end">connecting</text>
           <g class="site-box">
             <rect x="250" y="380" width="120" height="60" rx="8" fill="var(--blue)"/>
-            <text class="site-label" x="310" y="417" text-anchor="middle">SITE</text>
           </g>
         </svg>
+        <span class="lb l" data-t="Energy" aria-hidden="true" style="left:25%;top:calc(45.2% - .82em)"></span>
+        <span class="lb s" data-t="engineering and code" aria-hidden="true" style="left:25%;top:calc(49.6% - .82em)"></span>
+        <span class="lb l m" data-t="HTML" aria-hidden="true" style="left:38.33%;top:calc(32% - .82em)"></span>
+        <span class="lb l m" data-t="CSS" aria-hidden="true" style="left:66.67%;top:calc(32% - .82em)"></span>
+        <span class="lb l e" data-t="JavaScript" aria-hidden="true" style="right:24%;top:calc(49% - .82em)"></span>
+        <span class="lb s e" data-t="connecting" aria-hidden="true" style="right:24%;top:calc(53.2% - .82em)"></span>
+        <span class="lb site" data-t="SITE" aria-hidden="true" style="left:51.67%;top:calc(83.4% - .82em)"></span>
       </div>
     </div>
   </header>
@@ -145,7 +145,7 @@
   </div>
 
   <main>
-    <section class="band alt" id="xizmatlar">
+    <section class="band alt" id="services">
       <div class="wrap">
         <h2 class="reveal">What I can do</h2>
         <p class="lead reveal" style="--d:.1s">I deliver every job by the agreed deadline and keep you updated throughout the process.</p>
@@ -169,15 +169,15 @@
       </div>
     </section>
 
-    <section class="band" id="konikmalar">
+    <section class="band" id="skills">
       <div class="wrap">
         <h2 class="reveal">Skills</h2>
         <p class="lead reveal" style="--d:.1s">My main tools and the technology I am learning now.</p>
-        <div class="skills" id="skills"></div>
+        <div class="skills" id="skills-list"></div>
       </div>
     </section>
 
-    <section class="band alt" id="loyihalar">
+    <section class="band alt" id="projects">
       <div class="wrap">
         <h2 class="reveal">Projects</h2>
         <p class="lead reveal" style="--d:.1s">My work. Every new project is added here.</p>
@@ -185,7 +185,7 @@
       </div>
     </section>
 
-    <section class="band" id="haqimda">
+    <section class="band" id="about">
       <div class="wrap about">
         <div>
           <h2 class="reveal">About me</h2>
@@ -205,7 +205,7 @@
 
   <footer>© <span id="yr"></span> Barnoxujayev Nasibali, Qarshi</footer>
 
-  <a class="to-top" id="toTop" href="#bosh" aria-label="Back to top">
+  <a class="to-top" id="toTop" href="#home" aria-label="Back to top">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
   </a>
 

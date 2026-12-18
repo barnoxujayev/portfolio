@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Olive &amp; Ash, restaurant menu page (demo project)</title>
+  <meta name="description" content="A demo menu page for a restaurant: starters, mains, desserts and drinks with prices and dietary notes.">
+  <meta name="theme-color" content="#1f3a2e">
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <p class="demo-bar">Demo project, not a real business. <a href="../../index.html#projects">Back to portfolio</a></p>
+
+  <header class="top">
+    <h1>Olive <i>&amp;</i> Ash</h1>
+    <p>Seasonal cooking over open fire</p>
+  </header>
+
+  <main>
+    <nav class="tabs" aria-label="Menu sections">
+      <button type="button" class="on" data-cat="all">Full menu</button>
+      <button type="button" data-cat="starters">Starters</button>
+      <button type="button" data-cat="mains">Mains</button>
+      <button type="button" data-cat="desserts">Desserts</button>
+      <button type="button" data-cat="drinks">Drinks</button>
+    </nav>
+
+    <section class="course" data-cat="starters">
+      <h2>Starters</h2>
+      <article><div><h3>Charred flatbread</h3><p>Whipped feta, honey, thyme</p></div><span class="tags">Vegetarian</span><b>$9</b></article>
+      <article><div><h3>Roasted beet salad</h3><p>Goat cheese, walnuts, orange</p></div><span class="tags">Vegetarian, gluten free</span><b>$12</b></article>
+      <article><div><h3>Grilled octopus</h3><p>Smoked paprika, lemon, potatoes</p></div><span class="tags">Gluten free</span><b>$17</b></article>
+    </section>
+
+    <section class="course" data-cat="mains">
+      <h2>Mains</h2>
+      <article><div><h3>Wood-fired chicken</h3><p>Herb butter, charred greens</p></div><span class="tags">Gluten free</span><b>$24</b></article>
+      <article><div><h3>Ribeye for one</h3><p>Smoked salt, roasted garlic, fries</p></div><span class="tags"></span><b>$38</b></article>
+      <article><div><h3>Wild mushroom risotto</h3><p>Parmesan, parsley, lemon</p></div><span class="tags">Vegetarian</span><b>$21</b></article>
+      <article><div><h3>Seabass</h3><p>Fennel, olives, saffron broth</p></div><span class="tags">Gluten free</span><b>$29</b></article>
+    </section>
+
+    <section class="course" data-cat="desserts">
+      <h2>Desserts</h2>
+      <article><div><h3>Olive oil cake</h3><p>Citrus cream, pistachio</p></div><span class="tags">Vegetarian</span><b>$9</b></article>
+      <article><div><h3>Smoked chocolate pot</h3><p>Sea salt, whipped cream</p></div><span class="tags">Vegetarian, gluten free</span><b>$10</b></article>
+    </section>
+
+    <section class="course" data-cat="drinks">
+      <h2>Drinks</h2>
+      <article><div><h3>House lemonade</h3><p>Rosemary, sparkling water</p></div><span class="tags">Vegan</span><b>$5</b></article>
+      <article><div><h3>Pomegranate spritz</h3><p>Non-alcoholic, mint</p></div><span class="tags">Vegan</span><b>$7</b></article>
+      <article><div><h3>Filter coffee</h3><p>Refills included</p></div><span class="tags">Vegan</span><b>$4</b></article>
+    </section>
+
+    <p class="note">Prices and dishes are samples for this demo. Please tell your server about any allergies.</p>
+  </main>
+
+  <footer>Olive &amp; Ash, a demo project. <a href="../../index.html#projects">Back to portfolio</a></footer>
+</body>
+</html>

@@ -51,6 +51,26 @@ const projects = [
 // Aloqa ma'lumotlari js/contacts.js faylidan keladi (inglizcha sahifada u ulanmagan, ro'yxat bo'sh bo'ladi)
 const contacts = window.CONTACTS || [];
 
+// Faqat inglizcha sahifada: haqiqiy skrinshotli kartochkalar va uchta demo loyiha.
+// Rasm yo'llari en/index.html ga nisbatan yoziladi ("../" = bir papka yuqoriga)
+if (EN) {
+  projects[1].img = '../images/kafe-1.jpg';
+  projects[1].alt = 'Screenshot of the Aroma cafe website';
+  projects[2].img = '../images/markaz-1.jpg';
+  projects[2].alt = 'Screenshot of the learning center website';
+  projects.push(
+    { t: 'Coffee shop landing page', d: 'A landing page for a coffee shop: story, menu with prices and opening hours.',
+      c: '#3b2418', s: 'Demo project', done: true, u: 'demos/coffee/',
+      img: '../images/demo-coffee.jpg', alt: 'Screenshot of the coffee shop demo landing page' },
+    { t: 'Fitness gym landing page', d: 'A bold landing page for a gym: classes, membership plans and a weekly schedule.',
+      c: '#0d0f12', s: 'Demo project', done: true, u: 'demos/gym/',
+      img: '../images/demo-gym.jpg', alt: 'Screenshot of the fitness gym demo landing page' },
+    { t: 'Restaurant menu page', d: 'A menu page with sections you can filter, prices and dietary notes.',
+      c: '#1f3a2e', s: 'Demo project', done: true, u: 'demos/restaurant/',
+      img: '../images/demo-restaurant.jpg', alt: 'Screenshot of the restaurant menu demo page' }
+  );
+}
+
 // Lentadagi so'zlar (xizmatlaringiz va texnologiyalaringiz)
 const words = EN
   ? ['Landing page', 'Responsive design', 'Updates and fixes', 'HTML', 'CSS', 'JavaScript', 'Fast loading']
@@ -63,7 +83,8 @@ const words = EN
 // Loyiha sahifasida "skills" kabi bloklar yo'q, shuning uchun har biridan oldin
 // "if (blok)" bilan tekshiramiz: blok bo'lmasa (null), o'sha qism o'tkazib yuboriladi.
 // =========================================================
-const skillsBox = document.getElementById('skills');
+// Inglizcha sahifada bo'lim id'si "skills", ro'yxat bloki esa "skills-list"
+const skillsBox = document.getElementById('skills-list') || document.getElementById('skills');
 const projBox = document.getElementById('proj');
 const box = document.getElementById('cl');
 const track = document.getElementById('track');
@@ -79,7 +100,9 @@ if (skillsBox) skillsBox.innerHTML = skills.map((s, i) => `
 // Loyihalar. "u" (havola) bor loyihada "Batafsil" tugmasi chiqadi
 if (projBox) projBox.innerHTML = projects.map((p, i) => `
   <article class="pc tilt reveal" style="--d:${i * 0.12}s">
-    <div class="shot" style="background:${p.c}">
+    ${p.img
+      ? `<div class="shot has-img" style="background:${p.c}"><img src="${p.img}" alt="${p.alt || ''}" width="1600" height="1000" loading="lazy"></div>`
+      : `<div class="shot" style="background:${p.c}">
       <div class="top"><i></i><i></i><i></i></div>
       <div class="mock">
         <span style="width:55%;height:14px"></span>
@@ -87,7 +110,7 @@ if (projBox) projBox.innerHTML = projects.map((p, i) => `
         <span style="width:80%"></span>
         <span style="width:35%;height:24px;background:${p.c}"></span>
       </div>
-    </div>
+    </div>`}
     <div class="info">
       <h3>${p.t}</h3>
       <p>${p.d}</p>
@@ -240,7 +263,7 @@ if (canHover && !reduceMotion) {
   });
 
   // 7c. Elektr sxemasi sichqonchaga qarab 3D buriladi
-  const hero = document.getElementById('bosh');
+  const hero = document.querySelector('.hero');
   const sch = document.getElementById('sch');
   if (sch) {                                         // sxema faqat bosh sahifada bor
     hero.addEventListener('pointermove', e => {
