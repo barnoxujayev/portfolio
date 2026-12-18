@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wonders learning center (demo project)</title>
+  <meta name="description" content="A demo website for a learning center: courses, learning path and a sign-up form.">
+  <meta name="theme-color" content="#5b34f2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236d4aff'/%3E%3Cpath d='M7 10l4 12 5-9 5 9 4-12' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <p class="demo-bar">Demo project, not a real business. <a href="../markaz.html">Back to portfolio</a></p>
+
+  <div class="intro" aria-hidden="true"><b class="glass">Wonders</b></div>
+  <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <nav class="glass">
+    <b class="logo">Wonders</b>
+    <a href="#courses">Courses</a>
+    <a href="#path">Learning path</a>
+    <a class="btn" href="#signup">Sign up</a>
+  </nav>
+
+  <header>
+    <h1>Where learning turns into <span>wonders</span></h1>
+    <p>English, math and computer skills. Small groups and a clear study plan</p>
+    <div class="acts">
+      <a class="btn" href="#signup">Book a trial lesson</a>
+      <a class="btn soft" href="#courses">View courses</a>
+    </div>
+    <div class="week reveal">
+      <div class="glass"><small>Mon, Wed, Fri</small><b>English</b></div>
+      <div class="glass"><small>Tue, Thu</small><b>Math</b></div>
+      <div class="glass"><small>Saturday</small><b>Computers</b></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="courses" class="reveal">
+      <h2>Choose a course</h2>
+      <div class="tabs glass">
+        <span class="pill"></span>
+        <button type="button" class="on" data-k="english">English</button>
+        <button type="button" data-k="math">Math</button>
+        <button type="button" data-k="computers">Computers</button>
+      </div>
+      <article class="glass card" id="course">
+        <h3 id="c-name">English</h3>
+        <p id="c-text">From zero to confident speaking: grammar, vocabulary and conversation practice</p>
+        <dl>
+          <div><dt>Duration</dt><dd id="c-time">6 months</dd></div>
+          <div><dt>Lessons</dt><dd id="c-week">3 times a week</dd></div>
+          <div><dt>Monthly fee</dt><dd id="c-price">300,000 UZS</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <section id="path">
+      <h2 class="reveal">Learning path</h2>
+      <div class="grid">
+        <div class="glass card reveal"><h3>Trial lesson</h3><p>We find out your level</p></div>
+        <div class="glass card reveal"><h3>Choose a group</h3><p>A group that fits your time and level</p></div>
+        <div class="glass card reveal"><h3>Regular lessons</h3><p>Homework after every lesson</p></div>
+        <div class="glass card reveal"><h3>Monthly test</h3><p>See your progress for yourself</p></div>
+      </div>
+    </section>
+
+    <section id="signup" class="reveal">
+      <h2>Sign up</h2>
+      <form id="form" class="glass card" novalidate>
+        <label>Your name<input name="name" required minlength="2" maxlength="60" autocomplete="name"></label>
+        <label>Phone<input name="phone" type="tel" required placeholder="Your phone number" autocomplete="tel"></label>
+        <label>Course<select name="course"><option>English</option><option>Math</option><option>Computers</option></select></label>
+        <button class="btn" type="submit">Sign up</button>
+        <p id="msg" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>Demo project with sample courses and prices <a href="../markaz.html">Back to portfolio</a></footer>
+</body>
+</html>

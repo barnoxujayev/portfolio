@@ -1,4 +1,4 @@
-// Menyu bo'limlarini filtrlash: JavaScript o'chiq bo'lsa, hammasi ko'rinib turadi
+// Filter the menu sections. Without JavaScript the whole menu stays visible
 const tabs = document.querySelectorAll('.tabs button');
 const courses = document.querySelectorAll('.course');
 

@@ -589,6 +589,7 @@ dl.facts { margin: 0; }
 .shot.has-img { display: block; padding: 0; }
 .shot.has-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale .6s var(--ease); }
 .pc:hover .shot.has-img img { scale: 1.04; }
+.all-link { text-align: center; margin: 36px 0 0; }
 .pc h3 { font-size: 20px; margin-bottom: 6px; }
 .pc p { margin: 0 0 12px; color: var(--mut); }
 .st { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--card); }
